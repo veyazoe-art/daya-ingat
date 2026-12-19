@@ -48,26 +48,27 @@
             display: none !important;
         }
         button {
-            padding: 12px 20px;
-            font-size: 16px;
             font-weight: bold;
             border: none;
             border-radius: 8px;
             cursor: pointer;
             color: white;
             transition: 0.2s;
+            touch-action: manipulation;
         }
         .btn-utama {
             width: 100%;
             background-color: #e67e22;
             font-size: 18px;
-            padding: 14px;
+            padding: 14px 20px;
         }
         .btn-utama:hover, .btn-utama:active {
             background-color: #d35400;
         }
         .btn-hijau {
             background-color: #27ae60;
+            font-size: 16px;
+            padding: 12px 20px;
         }
         .btn-hijau:hover, .btn-hijau:active {
             background-color: #2ecc71;
@@ -76,7 +77,7 @@
             background-color: #c0392b;
             margin-top: 10px;
             font-size: 14px;
-            padding: 10px;
+            padding: 10px 16px;
         }
         .btn-merah:hover, .btn-merah:active {
             background-color: #e74c3c;
@@ -117,30 +118,32 @@
         /* Fase Menjawab: Split Kiri Vertikal & Kanan Soal */
         .area-jawab {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             align-items: stretch;
-            min-height: 340px;
+            min-height: 360px;
         }
         .pembungkus-kiri {
             display: flex;
             align-items: stretch;
+            position: relative;
+            z-index: 20;
         }
         .panel-kiri {
-            width: 75px;
+            width: 72px;
             background-color: #1e272e;
             border-radius: 10px 0 0 10px;
-            padding: 8px 4px;
+            padding: 6px 4px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
         }
         .item-kiri {
             background-color: #f5f6fa;
             border-radius: 6px;
             width: 56px;
-            height: 36px;
+            height: 34px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -148,18 +151,19 @@
         .btn-panah {
             background-color: #34495e;
             color: #fbc531;
-            border: none;
             border-radius: 0 10px 10px 0;
-            padding: 0 8px;
-            font-size: 16px;
-            cursor: pointer;
+            padding: 0 12px;
+            font-size: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
+            min-width: 36px;
+        }
+        .btn-panah:active {
+            background-color: #4b6584;
         }
         .btn-panah.tertutup {
             border-radius: 10px;
-            padding: 0 10px;
         }
         .panel-kanan {
             flex: 1;
@@ -170,27 +174,29 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            position: relative;
+            z-index: 10;
         }
         .soal-box {
             background-color: #f5f6fa;
             border-radius: 12px;
-            padding: 15px 20px;
+            padding: 15px 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
+            gap: 10px;
             margin-bottom: 20px;
             width: 100%;
         }
         .tanda-sama {
-            font-size: 32px;
+            font-size: 28px;
             font-weight: bold;
             color: #2f3640;
         }
         input[type="number"] {
-            width: 90px;
-            padding: 12px;
-            font-size: 24px;
+            width: 80px;
+            padding: 10px;
+            font-size: 22px;
             font-weight: bold;
             text-align: center;
             border: 3px solid #3498db;
@@ -241,7 +247,7 @@
             • Waktu menghafal angka bangun datar: <strong>15 Detik</strong><br>
             • Waktu menjawab soal: <strong>1 Jam (60 Menit)</strong>
         </p>
-        <button class="btn-utama" onclick="mulaiSesiHafal()">Mulai Permainan</button>
+        <button type="button" id="btn-mulai" class="btn-utama">Mulai Permainan</button>
     </div>
 
     <!-- 2. LAYAR MENGHAFAL (BERJAJAR - 15 DETIK MUTLAK) -->
@@ -250,14 +256,14 @@
         <div class="info-hafal">Hafalkan posisi dan angkanya dalam 15 detik. Tes dimulai otomatis saat waktu habis.</div>
     </div>
 
-    <!-- 3. LAYAR MENJAWAB (SUSUNAN KIRI & SOAL BESAR BERULANG) -->
+    <!-- 3. LAYAR MENJAWAB (SUSUNAN KIRI BUKA-TUTUP & SOAL BESAR) -->
     <div id="layar-jawab" class="sembunyi">
         <div class="area-jawab">
-            <!-- Susunan vertikal acak kecil di kiri (bisa buka-tutup) -->
-<div class="pembungkus-kiri">
-    <div id="panel-kiri" class="panel-kiri sembunyi"></div>
-    <button type="button" id="btn-toggle-kiri" class="btn-panah tertutup" onclick="togglePanelKiri()">▶</button>
-</div>
+            <!-- Susunan vertikal acak kecil di kiri dengan tombol panah -->
+            <div class="pembungkus-kiri">
+                <div id="panel-kiri" class="panel-kiri sembunyi"></div>
+                <button type="button" id="btn-toggle-kiri" class="btn-panah tertutup" title="Buka/Tutup Contekan">▶</button>
+            </div>
 
             <!-- Area soal utama di kanan -->
             <div class="panel-kanan">
@@ -265,12 +271,12 @@
                     Soal ke-<span id="nomor-soal">1</span>
                 </div>
                 <div class="soal-box">
-                    <canvas id="kanvas-soal" width="110" height="110"></canvas>
+                    <canvas id="kanvas-soal" width="100" height="100"></canvas>
                     <span class="tanda-sama">=</span>
                     <input type="number" inputmode="numeric" pattern="[0-9]*" id="input-jawaban" placeholder="?">
                 </div>
-                <button class="btn-hijau" style="width: 100%; padding: 14px;" onclick="kirimJawaban()">Lanjut</button>
-                <button class="btn-merah" style="width: 100%;" onclick="tampilkanHasil()">Selesai & Lihat Hasil</button>
+                <button type="button" id="btn-lanjut" class="btn-hijau" style="width: 100%; padding: 14px;">Lanjut</button>
+                <button type="button" id="btn-selesai" class="btn-merah" style="width: 100%;">Selesai & Lihat Hasil</button>
             </div>
         </div>
     </div>
@@ -282,7 +288,7 @@
             <p id="ringkasan-skor" style="margin: 0 0 10px 0; font-size: 15px;"></p>
             <div id="wadah-salah"></div>
         </div>
-        <button class="btn-utama" onclick="kembaliKeAwal()">Ulangi Permainan</button>
+        <button type="button" id="btn-ulang" class="btn-utama">Ulangi Permainan</button>
     </div>
 </div>
 
@@ -402,7 +408,8 @@
 
         if (angkaTengah !== null) {
             ctx.fillStyle = "#2f3640";
-            ctx.font = "bold " + Math.floor(w * 0.28) + "px Arial";
+            const ukuranFont = w < 60 ? Math.floor(h * 0.42) : Math.floor(w * 0.28);
+            ctx.font = "bold " + ukuranFont + "px Arial";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             const posY = (idBentuk === 'segitiga') ? cy + h * 0.08 : (idBentuk === 'segitiga_terbalik') ? cy - h * 0.08 : cy;
@@ -454,7 +461,6 @@
             grid.appendChild(kartu);
         });
 
-        // Waktu menghafal mutlak 15 detik
         sisaWaktu = 15;
         document.getElementById('tampilan-waktu').innerText = formatWaktu(sisaWaktu);
 
@@ -487,7 +493,7 @@
             kotak.className = 'item-kiri';
             const cnv = document.createElement('canvas');
             cnv.width = 50;
-            cnv.height = 34;
+            cnv.height = 32;
             gambarBangun(cnv, item.id, item.warna, item.angka);
             kotak.appendChild(cnv);
             panelKiri.appendChild(kotak);
@@ -564,12 +570,6 @@
         tampilkanSoalBerikutnya();
     }
 
-    document.getElementById('input-jawaban').addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-            kirimJawaban();
-        }
-    });
-
     function tampilkanHasil() {
         clearInterval(timer);
         document.getElementById('layar-jawab').classList.add('sembunyi');
@@ -602,6 +602,17 @@
         document.getElementById('layar-hasil').classList.add('sembunyi');
         document.getElementById('layar-awal').classList.remove('sembunyi');
     }
+
+    document.getElementById('btn-mulai').addEventListener('click', mulaiSesiHafal);
+    document.getElementById('btn-toggle-kiri').addEventListener('click', togglePanelKiri);
+    document.getElementById('btn-lanjut').addEventListener('click', kirimJawaban);
+    document.getElementById('btn-selesai').addEventListener('click', tampilkanHasil);
+    document.getElementById('btn-ulang').addEventListener('click', kembaliKeAwal);
+    document.getElementById('input-jawaban').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            kirimJawaban();
+        }
+    });
 </script>
 
 </body>
