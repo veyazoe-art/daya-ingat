@@ -468,20 +468,6 @@
     }
 
     function mulaiSesiJawab() {
-    function togglePanelKiri() {
-        const panelKiri = document.getElementById('panel-kiri');
-        const btnPanah = document.getElementById('btn-toggle-kiri');
-        const sedangTutup = panelKiri.classList.toggle('sembunyi');
-        
-        if (sedangTutup) {
-            btnPanah.classList.add('tertutup');
-            btnPanah.innerText = "▶";
-        } else {
-            btnPanah.classList.remove('tertutup');
-            btnPanah.innerText = "◀";
-        }
-    }
-        
         clearInterval(timer);
         document.getElementById('layar-hafal').classList.add('sembunyi');
         document.getElementById('layar-jawab').classList.remove('sembunyi');
@@ -502,7 +488,6 @@
             const cnv = document.createElement('canvas');
             cnv.width = 50;
             cnv.height = 34;
-            // Sekarang menampilkan angka di tengah (item.angka)
             gambarBangun(cnv, item.id, item.warna, item.angka);
             kotak.appendChild(cnv);
             panelKiri.appendChild(kotak);
@@ -514,7 +499,6 @@
 
         tampilkanSoalBerikutnya();
 
-        // Waktu menjawab mutlak 1 jam (3600 detik)
         sisaWaktu = 3600;
         document.getElementById('tampilan-waktu').innerText = formatWaktu(sisaWaktu);
 
@@ -525,6 +509,20 @@
                 tampilkanHasil();
             }
         }, 1000);
+    }
+
+    function togglePanelKiri() {
+        const panelKiri = document.getElementById('panel-kiri');
+        const btnPanah = document.getElementById('btn-toggle-kiri');
+        const sedangTutup = panelKiri.classList.toggle('sembunyi');
+
+        if (sedangTutup) {
+            btnPanah.classList.add('tertutup');
+            btnPanah.innerText = "▶";
+        } else {
+            btnPanah.classList.remove('tertutup');
+            btnPanah.innerText = "◀";
+        }
     }
 
     function tampilkanSoalBerikutnya() {
