@@ -73,14 +73,24 @@
         .btn-hijau:hover, .btn-hijau:active {
             background-color: #2ecc71;
         }
+        .baris-tombol {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            align-items: stretch;
+        }
         .btn-merah {
             background-color: #c0392b;
-            margin-top: 10px;
             font-size: 14px;
-            padding: 10px 16px;
+            padding: 14px 12px;
+            flex: 1;
         }
         .btn-merah:hover, .btn-merah:active {
             background-color: #e74c3c;
+        }
+        #btn-lanjut {
+            flex: 2;
+            padding: 14px 12px;
         }
 
         /* Fase Menghafal: Grid Berjajar */
@@ -274,10 +284,10 @@
                     <canvas id="kanvas-soal" width="100" height="100"></canvas>
                     <span class="tanda-sama">=</span>
                     <input type="number" inputmode="numeric" pattern="[0-9]*" id="input-jawaban" placeholder="?">
+                <div class="baris-tombol">
+                    <button type="button" id="btn-selesai" class="btn-merah">Selesai</button>
+                    <button type="button" id="btn-lanjut" class="btn-hijau">Lanjutkan</button>
                 </div>
-                <button type="button" id="btn-lanjut" class="btn-hijau" style="width: 100%; padding: 14px;">Lanjut</button>
-                <button type="button" id="btn-selesai" class="btn-merah" style="width: 100%;">Selesai & Lihat Hasil</button>
-            </div>
         </div>
     </div>
 
