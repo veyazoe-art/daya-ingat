@@ -1,617 +1,246 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tes Daya Ingat Bangun Datar - Tamtama</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-            background-color: #1e272e;
-            color: white;
-            margin: 0;
-            padding: 12px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .container {
-            background-color: #2f3640;
-            padding: 20px;
-            border-radius: 14px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-            width: 100%;
-            max-width: 540px;
-            text-align: center;
-        }
-        h2 {
-            margin: 0 0 12px 0;
-            font-size: 20px;
-            color: #f5f6fa;
-        }
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            background-color: #1e272e;
-            padding: 10px 15px;
-            border-radius: 8px;
-            font-weight: bold;
-            color: #fbc531;
-            margin-bottom: 15px;
-            font-size: 16px;
-        }
-        .sembunyi {
-            display: none !important;
-        }
-        button {
-            font-weight: bold;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            color: white;
-            transition: 0.2s;
-            touch-action: manipulation;
-        }
-        .btn-utama {
-            width: 100%;
-            background-color: #e67e22;
-            font-size: 18px;
-            padding: 14px 20px;
-        }
-        .btn-utama:hover, .btn-utama:active {
-            background-color: #d35400;
-        }
-        .baris-tombol {
-            display: flex;
-            gap: 10px;
-            width: 100%;
-            align-items: stretch;
-        }
-        .btn-merah {
-            background-color: #c0392b;
-            font-size: 13px;
-            line-height: 1.25;
-            padding: 12px 10px;
-            flex: 1;
-        }
-        .btn-merah:hover, .btn-merah:active {
-            background-color: #e74c3c;
-        }
-        .btn-hijau {
-            background-color: #27ae60;
-            font-size: 16px;
-            padding: 14px 12px;
-            flex: 1.4;
-        }
-        .btn-hijau:hover, .btn-hijau:active {
-            background-color: #2ecc71;
-        }
-        .grid-hafal {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        @media (max-width: 420px) {
-            .grid-hafal {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        .kartu-hafal {
-            background-color: #f5f6fa;
-            border-radius: 8px;
-            padding: 8px 4px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: #2f3640;
-        }
-        .kartu-hafal span {
-            font-size: 11px;
-            font-weight: bold;
-            margin-top: 4px;
-        }
-        .info-hafal {
-            font-size: 13px;
-            color: #dcdde1;
-            margin-top: 8px;
-        }
-        .area-jawab {
-            display: flex;
-            gap: 10px;
-            align-items: stretch;
-            min-height: 360px;
-        }
-        .pembungkus-kiri {
-            display: flex;
-            align-items: stretch;
-            position: relative;
-            z-index: 20;
-        }
-        .panel-kiri {
-            width: 72px;
-            background-color: #1e272e;
-            border-radius: 10px 0 0 10px;
-            padding: 6px 4px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
-            gap: 4px;
-        }
-        .item-kiri {
-            background-color: #f5f6fa;
-            border-radius: 6px;
-            width: 56px;
-            height: 34px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .btn-panah {
-            background-color: #34495e;
-            color: #fbc531;
-            border-radius: 0 10px 10px 0;
-            padding: 0 12px;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 36px;
-        }
-        .btn-panah:active {
-            background-color: #4b6584;
-        }
-        .btn-panah.tertutup {
-            border-radius: 10px;
-        }
-        .panel-kanan {
-            flex: 1;
-            background-color: #353b48;
-            border-radius: 10px;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            z-index: 10;
-        }
-        .soal-box {
-            background-color: #f5f6fa;
-            border-radius: 12px;
-            padding: 15px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            width: 100%;
-        }
-        .tanda-sama {
-            font-size: 28px;
-            font-weight: bold;
-            color: #2f3640;
-        }
-        input[type="number"] {
-            width: 80px;
-            padding: 10px;
-            font-size: 22px;
-            font-weight: bold;
-            text-align: center;
-            border: 3px solid #3498db;
-            border-radius: 8px;
-            outline: none;
-            color: #2f3640;
-        }
-        .hasil-box {
-            text-align: left;
-            background-color: #1e272e;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            max-height: 300px;
-            overflow-y: auto;
-        }
-        .daftar-salah {
-            list-style: none;
-            padding: 0;
-            margin: 10px 0 0 0;
-        }
-        .daftar-salah li {
-            background-color: #2f3640;
-            border-left: 4px solid #e84118;
-            padding: 8px 12px;
-            margin-bottom: 6px;
-            border-radius: 4px;
-            font-size: 14px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tes Daya Ingat Bangun Datar</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#1e272e;color:#fff;margin:0;padding:12px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.container{background:#2f3640;padding:18px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.4);width:100%;max-width:520px;text-align:center}
+h2{margin:0 0 12px;font-size:20px;color:#f5f6fa}
+.top-bar{display:flex;justify-content:space-between;background:#1e272e;padding:10px 14px;border-radius:8px;font-weight:700;color:#fbc531;margin-bottom:14px;font-size:15px}
+.sembunyi{display:none!important}
+button{font-weight:700;border:none;border-radius:8px;cursor:pointer;color:#fff;touch-action:manipulation}
+.btn-utama{width:100%;background:#e67e22;font-size:17px;padding:14px}
+.baris-tombol{display:flex;gap:10px;width:100%;align-items:stretch}
+.btn-merah{background:#c0392b;font-size:13px;line-height:1.25;padding:12px 10px;flex:1}
+.btn-hijau{background:#27ae60;font-size:16px;padding:14px 12px;flex:1.4}
+.grid-hafal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+@media(max-width:420px){.grid-hafal{grid-template-columns:repeat(2,1fr)}}
+.kartu-hafal{background:#f5f6fa;border-radius:8px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;color:#2f3640}
+.kartu-hafal span{font-size:11px;font-weight:700;margin-top:4px}
+.area-jawab{display:flex;gap:10px;align-items:stretch;min-height:360px}
+.pembungkus-kiri{display:flex;align-items:stretch;position:relative;z-index:20}
+.panel-kiri{width:72px;background:#1e272e;border-radius:10px 0 0 10px;padding:6px 4px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:4px}
+.item-kiri{background:#f5f6fa;border-radius:6px;width:56px;height:34px;display:flex;justify-content:center;align-items:center}
+.btn-panah{background:#34495e;color:#fbc531;border-radius:0 10px 10px 0;padding:0 12px;font-size:18px;display:flex;align-items:center;justify-content:center;min-width:36px}
+.btn-panah.tertutup{border-radius:10px}
+.panel-kanan{flex:1;background:#353b48;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;z-index:10}
+.soal-box{background:#f5f6fa;border-radius:12px;padding:14px 10px;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;width:100%}
+.tanda-sama{font-size:28px;font-weight:700;color:#2f3640}
+input[type=number]{width:80px;padding:10px;font-size:22px;font-weight:700;text-align:center;border:3px solid #3498db;border-radius:8px;outline:none;color:#2f3640}
+.hasil-box{text-align:left;background:#1e272e;padding:14px;border-radius:10px;margin-bottom:14px;max-height:300px;overflow-y:auto}
+.daftar-salah{list-style:none;padding:0;margin:10px 0 0}
+.daftar-salah li{background:#2f3640;border-left:4px solid #e84118;padding:8px 10px;margin-bottom:6px;border-radius:4px;font-size:14px}
+</style>
 </head>
 <body>
-
 <div class="container">
-    <h2>Tes Daya Ingat Bangun Datar</h2>
-
-    <div id="bar-status" class="top-bar sembunyi">
-        <span id="label-fase">Fase Menghafal</span>
-        <span>Sisa Waktu: <span id="tampilan-waktu">00:15</span></span>
-    </div>
-
-    <div id="layar-awal">
-        <p style="font-size: 14px; color: #dcdde1; margin-bottom: 18px; line-height: 1.5;">
-            Aturan Tes:<br>
-            • Waktu menghafal angka bangun datar: <strong>15 Detik</strong><br>
-            • Waktu menjawab soal: <strong>1 Jam (60 Menit)</strong>
-        </p>
-        <button type="button" id="btn-mulai" class="btn-utama">Mulai Permainan</button>
-    </div>
-
-    <div id="layar-hafal" class="sembunyi">
-        <div id="grid-hafal" class="grid-hafal"></div>
-        <div class="info-hafal">Hafalkan posisi dan angkanya dalam 15 detik. Tes dimulai otomatis saat waktu habis.</div>
-    </div>
-
-    <div id="layar-jawab" class="sembunyi">
-        <div class="area-jawab">
-            <div class="pembungkus-kiri">
-                <div id="panel-kiri" class="panel-kiri sembunyi"></div>
-                <button type="button" id="btn-toggle-kiri" class="btn-panah tertutup" title="Buka/Tutup Contekan">▶</button>
-            </div>
-
-            <div class="panel-kanan">
-                <div style="font-size: 13px; color: #bdc3c7; margin-bottom: 10px;">
-                    Soal ke-<span id="nomor-soal">1</span>
-                </div>
-                <div class="soal-box">
-                    <canvas id="kanvas-soal" width="100" height="100"></canvas>
-                    <span class="tanda-sama">=</span>
-                    <input type="number" inputmode="numeric" pattern="[0-9]*" id="input-jawaban" placeholder="?">
-                </div>
-                <div class="baris-tombol">
-                    <button type="button" id="btn-selesai" class="btn-merah">Selesai &amp; Lihat Hasil</button>
-                    <button type="button" id="btn-lanjut" class="btn-hijau">Lanjutkan</button>
-                </div>
-            </div>
+  <h2>Tes Daya Ingat Bangun Datar</h2>
+  <div id="bar-status" class="top-bar sembunyi">
+    <span id="label-fase">Fase Menghafal</span>
+    <span>Sisa Waktu: <span id="tampilan-waktu">00:15</span></span>
+  </div>
+  <div id="layar-awal">
+    <p style="font-size:14px;color:#dcdde1;margin-bottom:18px;line-height:1.5">
+      Aturan Tes:<br>• Menghafal: <strong>15 Detik</strong><br>• Menjawab: <strong>1 Jam (60 Menit)</strong>
+    </p>
+    <button type="button" id="btn-mulai" class="btn-utama">Mulai Permainan</button>
+  </div>
+  <div id="layar-hafal" class="sembunyi">
+    <div id="grid-hafal" class="grid-hafal"></div>
+    <p style="font-size:13px;color:#dcdde1;margin:8px 0 0">Hafalkan dalam 15 detik. Tes dimulai otomatis saat waktu habis.</p>
+  </div>
+  <div id="layar-jawab" class="sembunyi">
+    <div class="area-jawab">
+      <div class="pembungkus-kiri">
+        <div id="panel-kiri" class="panel-kiri sembunyi"></div>
+        <button type="button" id="btn-toggle-kiri" class="btn-panah tertutup">▶</button>
+      </div>
+      <div class="panel-kanan">
+        <div style="font-size:13px;color:#bdc3c7;margin-bottom:10px">Soal ke-<span id="nomor-soal">1</span></div>
+        <div class="soal-box">
+          <canvas id="kanvas-soal" width="100" height="100"></canvas>
+          <span class="tanda-sama">=</span>
+          <input type="number" inputmode="numeric" pattern="[0-9]*" id="input-jawaban" placeholder="?">
         </div>
-    </div>
-
-    <div id="layar-hasil" class="sembunyi">
-        <div class="hasil-box">
-            <h3 style="margin: 0 0 8px 0; color: #fbc531;">Hasil Evaluasi</h3>
-            <p id="ringkasan-skor" style="margin: 0 0 10px 0; font-size: 15px;"></p>
-            <div id="wadah-salah"></div>
+        <div class="baris-tombol">
+          <button type="button" id="btn-selesai" class="btn-merah">Selesai &amp; Lihat Hasil</button>
+          <button type="button" id="btn-lanjut" class="btn-hijau">Lanjutkan</button>
         </div>
-        <button type="button" id="btn-ulang" class="btn-utama">Ulangi Permainan</button>
+      </div>
     </div>
+  </div>
+  <div id="layar-hasil" class="sembunyi">
+    <div class="hasil-box">
+      <h3 style="margin:0 0 8px;color:#fbc531">Hasil Evaluasi</h3>
+      <p id="ringkasan-skor" style="margin:0 0 10px;font-size:15px"></p>
+      <div id="wadah-salah"></div>
+    </div>
+    <button type="button" id="btn-ulang" class="btn-utama">Ulangi Permainan</button>
+  </div>
 </div>
-
 <script>
-    const daftarBentuk = [
-        { id: 'persegi', nama: 'Persegi', warna: '#8e44ad' },
-        { id: 'persegi_panjang', nama: 'Persegi Panjang', warna: '#2980b9' },
-        { id: 'segitiga', nama: 'Segitiga', warna: '#27ae60' },
-        { id: 'segitiga_terbalik', nama: 'Segitiga Terbalik', warna: '#d35400' },
-        { id: 'jajar_genjang', nama: 'Jajar Genjang', warna: '#16a085' },
-        { id: 'trapesium', nama: 'Trapesium', warna: '#c0392b' },
-        { id: 'lingkaran', nama: 'Lingkaran', warna: '#0984e3' },
-        { id: 'belah_ketupat', nama: 'Belah Ketupat', warna: '#6c5ce7' },
-        { id: 'hati', nama: 'Hati', warna: '#e84393' },
-        { id: 'oval', nama: 'Oval', warna: '#f39c12' }
-    ];
-
-    let dataSesi = [];
-    let soalSaatIni = null;
-    let totalDijawab = 0;
-    let daftarKesalahan = [];
-    let timer;
-    let sisaWaktu = 0;
-
-    function formatWaktu(detik) {
-        const menit = Math.floor(detik / 60);
-        const sisaDetik = detik % 60;
-        const strMenit = menit < 10 ? "0" + menit : menit;
-        const strDetik = sisaDetik < 10 ? "0" + sisaDetik : sisaDetik;
-        return strMenit + ":" + strDetik;
-    }
-
-    function acakArray(arr) {
-        let salinan = arr.slice();
-        for (let i = salinan.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            const temp = salinan[i];
-            salinan[i] = salinan[j];
-            salinan[j] = temp;
-        }
-        return salinan;
-    }
-
-    function gambarBangun(canvas, idBentuk, warna, angkaTengah = null) {
-        const ctx = canvas.getContext('2d');
-        const w = canvas.width;
-        const h = canvas.height;
-        const cx = w / 2;
-        const cy = h / 2;
-        const pad = w * 0.14;
-
-        ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = warna;
-        ctx.lineWidth = Math.max(2, w * 0.035);
-        ctx.beginPath();
-
-        if (idBentuk === 'persegi') {
-            const s = Math.min(w, h) - pad * 2;
-            ctx.strokeRect(cx - s / 2, cy - s / 2, s, s);
-        } else if (idBentuk === 'persegi_panjang') {
-            const rw = w - pad * 1.4;
-            const rh = (h - pad * 2) * 0.65;
-            ctx.strokeRect(cx - rw / 2, cy - rh / 2, rw, rh);
-        } else if (idBentuk === 'segitiga') {
-            ctx.moveTo(cx, pad);
-            ctx.lineTo(w - pad, h - pad);
-            ctx.lineTo(pad, h - pad);
-            ctx.closePath();
-            ctx.stroke();
-        } else if (idBentuk === 'segitiga_terbalik') {
-            ctx.moveTo(pad, pad);
-            ctx.lineTo(w - pad, pad);
-            ctx.lineTo(cx, h - pad);
-            ctx.closePath();
-            ctx.stroke();
-        } else if (idBentuk === 'jajar_genjang') {
-            const offset = w * 0.18;
-            ctx.moveTo(pad + offset, pad * 1.3);
-            ctx.lineTo(w - pad * 0.6, pad * 1.3);
-            ctx.lineTo(w - pad - offset, h - pad * 1.3);
-            ctx.lineTo(pad * 0.6, h - pad * 1.3);
-            ctx.closePath();
-            ctx.stroke();
-        } else if (idBentuk === 'trapesium') {
-            const offset = w * 0.16;
-            ctx.moveTo(pad + offset, pad * 1.3);
-            ctx.lineTo(w - pad - offset, pad * 1.3);
-            ctx.lineTo(w - pad * 0.6, h - pad * 1.3);
-            ctx.lineTo(pad * 0.6, h - pad * 1.3);
-            ctx.closePath();
-            ctx.stroke();
-        } else if (idBentuk === 'lingkaran') {
-            const r = (Math.min(w, h) - pad * 2) / 2;
-            ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            ctx.stroke();
-        } else if (idBentuk === 'belah_ketupat') {
-            ctx.moveTo(cx, pad * 0.8);
-            ctx.lineTo(w - pad * 0.8, cy);
-            ctx.lineTo(cx, h - pad * 0.8);
-            ctx.lineTo(pad * 0.8, cy);
-            ctx.closePath();
-            ctx.stroke();
-        } else if (idBentuk === 'hati') {
-            const topY = h * 0.32;
-            ctx.moveTo(cx, topY);
-            ctx.bezierCurveTo(cx, h * 0.25, w * 0.42, pad, w * 0.28, pad);
-            ctx.bezierCurveTo(pad * 0.6, pad, pad * 0.6, h * 0.48, pad * 0.6, h * 0.48);
-            ctx.bezierCurveTo(pad * 0.6, h * 0.68, w * 0.3, h * 0.82, cx, h - pad * 0.8);
-            ctx.bezierCurveTo(w * 0.7, h * 0.82, w - pad * 0.6, h * 0.68, w - pad * 0.6, h * 0.48);
-            ctx.bezierCurveTo(w - pad * 0.6, h * 0.48, w - pad * 0.6, pad, w * 0.72, pad);
-            ctx.bezierCurveTo(w * 0.58, pad, cx, h * 0.25, cx, topY);
-            ctx.stroke();
-        } else if (idBentuk === 'oval') {
-            ctx.ellipse(cx, cy, (w - pad * 1.2) / 2, (h - pad * 2.2) / 2, 0, 0, Math.PI * 2);
-            ctx.stroke();
-        }
-
-        if (angkaTengah !== null) {
-            ctx.fillStyle = "#2f3640";
-            const ukuranFont = w < 60 ? Math.floor(h * 0.42) : Math.floor(w * 0.28);
-            ctx.font = "bold " + ukuranFont + "px Arial";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            const posY = (idBentuk === 'segitiga') ? cy + h * 0.08 : (idBentuk === 'segitiga_terbalik') ? cy - h * 0.08 : cy;
-            ctx.fillText(angkaTengah, cx, posY);
-        }
-    }
-
-    function mulaiSesiHafal() {
-        clearInterval(timer);
-
-        let daftarAngka = new Array();
-        for (let i = 1; i <= 20; i++) {
-            daftarAngka.push(i);
-        }
-        let kumpulanAngkaAcak = acakArray(daftarAngka);
-
-        dataSesi = daftarBentuk.map(function(b, idx) {
-            return {
-                id: b.id,
-                nama: b.nama,
-                warna: b.warna,
-                angka: kumpulanAngkaAcak[idx]
-            };
-        });
-
-        document.getElementById('layar-awal').classList.add('sembunyi');
-        document.getElementById('layar-hasil').classList.add('sembunyi');
-        document.getElementById('bar-status').classList.remove('sembunyi');
-        document.getElementById('layar-hafal').classList.remove('sembunyi');
-        document.getElementById('label-fase').innerText = "Fase Menghafal";
-
-        const grid = document.getElementById('grid-hafal');
-        grid.innerHTML = "";
-
-        dataSesi.forEach(function(item) {
-            const kartu = document.createElement('div');
-            kartu.className = 'kartu-hafal';
-
-            const cnv = document.createElement('canvas');
-            cnv.width = 75;
-            cnv.height = 75;
-            gambarBangun(cnv, item.id, item.warna, item.angka);
-
-            const label = document.createElement('span');
-            label.innerText = item.nama;
-
-            kartu.appendChild(cnv);
-            kartu.appendChild(label);
-            grid.appendChild(kartu);
-        });
-
-        sisaWaktu = 15;
-        document.getElementById('tampilan-waktu').innerText = formatWaktu(sisaWaktu);
-
-        timer = setInterval(function() {
-            sisaWaktu--;
-            document.getElementById('tampilan-waktu').innerText = formatWaktu(sisaWaktu);
-            if (sisaWaktu <= 0) {
-                mulaiSesiJawab();
-            }
-        }, 1000);
-    }
-
-    function mulaiSesiJawab() {
-        clearInterval(timer);
-        document.getElementById('layar-hafal').classList.add('sembunyi');
-        document.getElementById('layar-jawab').classList.remove('sembunyi');
-        document.getElementById('label-fase').innerText = "Fase Menjawab";
-
-        const panelKiri = document.getElementById('panel-kiri');
-        const btnPanah = document.getElementById('btn-toggle-kiri');
-        panelKiri.innerHTML = "";
-        panelKiri.classList.add('sembunyi');
-        btnPanah.classList.add('tertutup');
-        btnPanah.innerText = "▶";
-
-        const susunanKiriAcak = acakArray(dataSesi);
-
-        susunanKiriAcak.forEach(function(item) {
-            const kotak = document.createElement('div');
-            kotak.className = 'item-kiri';
-            const cnv = document.createElement('canvas');
-            cnv.width = 50;
-            cnv.height = 32;
-            gambarBangun(cnv, item.id, item.warna, item.angka);
-            kotak.appendChild(cnv);
-            panelKiri.appendChild(kotak);
-        });
-
-        totalDijawab = 0;
-        daftarKesalahan = new Array();
-        soalSaatIni = null;
-
-        tampilkanSoalBerikutnya();
-
-        sisaWaktu = 3600;
-        document.getElementById('tampilan-waktu').innerText = formatWaktu(sisaWaktu);
-
-        timer = setInterval(function() {
-            sisaWaktu--;
-            document.getElementById('tampilan-waktu').innerText = formatWaktu(sisaWaktu);
-            if (sisaWaktu <= 0) {
-                tampilkanHasil();
-            }
-        }, 1000);
-    }
-
-    function togglePanelKiri() {
-        const panelKiri = document.getElementById('panel-kiri');
-        const btnPanah = document.getElementById('btn-toggle-kiri');
-        const sedangTutup = panelKiri.classList.toggle('sembunyi');
-
-        if (sedangTutup) {
-            btnPanah.classList.add('tertutup');
-            btnPanah.innerText = "▶";
-        } else {
-            btnPanah.classList.remove('tertutup');
-            btnPanah.innerText = "◀";
-        }
-    }
-
-    function tampilkanSoalBerikutnya() {
-        let kandidat = dataSesi[Math.floor(Math.random() * dataSesi.length)];
-        if (soalSaatIni !== null && dataSesi.length > 1) {
-            while (kandidat.id === soalSaatIni.id) {
-                kandidat = dataSesi[Math.floor(Math.random() * dataSesi.length)];
-            }
-        }
-        soalSaatIni = kandidat;
-
-        document.getElementById('nomor-soal').innerText = totalDijawab + 1;
-
-        const kanvasSoal = document.getElementById('kanvas-soal');
-        gambarBangun(kanvasSoal, soalSaatIni.id, soalSaatIni.warna, null);
-
-        const input = document.getElementById('input-jawaban');
-        input.value = "";
-        input.focus();
-    }
-
-    function kirimJawaban() {
-        const input = document.getElementById('input-jawaban');
-        const nilaiInput = input.value.trim();
-        if (nilaiInput === "") return;
-
-        const tebakan = parseInt(nilaiInput, 10);
-        totalDijawab++;
-
-        if (tebakan !== soalSaatIni.angka) {
-            daftarKesalahan.push({
-                nomor: totalDijawab,
-                nama: soalSaatIni.nama,
-                jawabanUser: tebakan,
-                kunci: soalSaatIni.angka
-            });
-        }
-
-        tampilkanSoalBerikutnya();
-    }
-
-    function tampilkanHasil() {
-        clearInterval(timer);
-        document.getElementById('layar-jawab').classList.add('sembunyi');
-        document.getElementById('bar-status').classList.add('sembunyi');
-        document.getElementById('layar-hasil').classList.remove('sembunyi');
-
-        const jumlahSalah = daftarKesalahan.length;
-        const jumlahBenar = totalDijawab - jumlahSalah;
-
-        document.getElementById('ringkasan-skor').innerHTML =
-            'Total Dijawab: <strong>' + totalDijawab + '</strong> | Benar: <strong style="color:#2ecc71">' + jumlahBenar + '</strong> | Salah: <strong style="color:#e84118">' + jumlahSalah + '</strong>';
-
-        const wadahSalah = document.getElementById('wadah-salah');
-        if (totalDijawab === 0) {
-            wadahSalah.innerHTML = '<p style="color:#dcdde1;">Belum ada soal yang dijawab.</p>';
-        } else if (jumlahSalah === 0) {
-            wadahSalah.innerHTML = '<p style="color:#2ecc71; font-weight:bold;">Sempurna! Semua soal dijawab dengan benar.</p>';
-        } else {
-            let html = '<p style="font-size:13px; color:#dcdde1; margin-bottom:6px;">Daftar bangun datar yang salah dijawab:</p><ul class="daftar-salah">';
-            daftarKesalahan.forEach(function(err) {
-                html += '<li>Soal ke-' + err.nomor + ' (<strong>' + err.nama + '</strong>) — Jawaban Anda: <span style="color:#ff7675">' + err.jawabanUser + '</span> (Seharusnya: <strong style="color:#55efc4">' + err.kunci + '</strong>)</li>';
-            });
-            html += '</ul>';
-            wadahSalah.innerHTML = html;
-        }
-    }
-
-    function kembaliKeAwal() {
-        clearInterval(timer);
-        document.getElementById('layar-hasil').classList.add('sembunyi');
-        document.getElementById('layar-awal').classList.remove('sembunyi');
-    }
-
-    document.getElementById('btn-mulai').addEventListener('click', mulaiSesiHafal);
-    document.getElementById('btn-toggle-kiri').addEventListener('click', togglePanelKiri);
-    document.getElementById('btn-lanjut').addEventListener('click', kirimJawaban);
-    document.getElementById('btn-selesai').addEventListener('click', tampilkanHasil);
-    document.getElementById('btn-ulang').addEventListener('click', kembaliKeAwal);
-    document.getElementById('input-jawaban').addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-            kirimJawaban();
-        }
-    });
+const bentuk = [
+  ['persegi','Persegi','#8e44ad'],
+  ['persegi_panjang','Persegi Panjang','#2980b9'],
+  ['segitiga','Segitiga','#27ae60'],
+  ['segitiga_terbalik','Segitiga Terbalik','#d35400'],
+  ['jajar_genjang','Jajar Genjang','#16a085'],
+  ['trapesium','Trapesium','#c0392b'],
+  ['lingkaran','Lingkaran','#0984e3'],
+  ['belah_ketupat','Belah Ketupat','#6c5ce7'],
+  ['hati','Hati','#e84393'],
+  ['oval','Oval','#f39c12']
+];
+let dataSesi = [], soal = null, dijawab = 0, salah = [], timer, sisa = 0;
+const $ = id => document.getElementById(id);
+const fmt = d => String(Math.floor(d / 60)).padStart(2, '0') + ':' + String(d % 60).padStart(2, '0');
+function acak(a) {
+  const s = a.slice();
+  for (let i = s.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [s[i], s[j]] = [s[j], s[i]];
+  }
+  return s;
+}
+function gambar(cv, id, warna, angka) {
+  const c = cv.getContext('2d'), w = cv.width, h = cv.height, cx = w / 2, cy = h / 2, p = w * 0.14;
+  c.clearRect(0, 0, w, h);
+  c.strokeStyle = warna;
+  c.lineWidth = Math.max(2, w * 0.035);
+  c.beginPath();
+  if (id === 'persegi') { const s = Math.min(w, h) - p * 2; c.strokeRect(cx - s / 2, cy - s / 2, s, s); }
+  else if (id === 'persegi_panjang') { const rw = w - p * 1.4, rh = (h - p * 2) * 0.65; c.strokeRect(cx - rw / 2, cy - rh / 2, rw, rh); }
+  else if (id === 'segitiga') { c.moveTo(cx, p); c.lineTo(w - p, h - p); c.lineTo(p, h - p); c.closePath(); c.stroke(); }
+  else if (id === 'segitiga_terbalik') { c.moveTo(p, p); c.lineTo(w - p, p); c.lineTo(cx, h - p); c.closePath(); c.stroke(); }
+  else if (id === 'jajar_genjang') { const o = w * 0.18; c.moveTo(p + o, p * 1.3); c.lineTo(w - p * 0.6, p * 1.3); c.lineTo(w - p - o, h - p * 1.3); c.lineTo(p * 0.6, h - p * 1.3); c.closePath(); c.stroke(); }
+  else if (id === 'trapesium') { const o = w * 0.16; c.moveTo(p + o, p * 1.3); c.lineTo(w - p - o, p * 1.3); c.lineTo(w - p * 0.6, h - p * 1.3); c.lineTo(p * 0.6, h - p * 1.3); c.closePath(); c.stroke(); }
+  else if (id === 'lingkaran') { c.arc(cx, cy, (Math.min(w, h) - p * 2) / 2, 0, Math.PI * 2); c.stroke(); }
+  else if (id === 'belah_ketupat') { c.moveTo(cx, p * 0.8); c.lineTo(w - p * 0.8, cy); c.lineTo(cx, h - p * 0.8); c.lineTo(p * 0.8, cy); c.closePath(); c.stroke(); }
+  else if (id === 'hati') {
+    c.moveTo(cx, h * 0.32);
+    c.bezierCurveTo(cx, h * 0.25, w * 0.42, p, w * 0.28, p);
+    c.bezierCurveTo(p * 0.6, p, p * 0.6, h * 0.48, p * 0.6, h * 0.48);
+    c.bezierCurveTo(p * 0.6, h * 0.68, w * 0.3, h * 0.82, cx, h - p * 0.8);
+    c.bezierCurveTo(w * 0.7, h * 0.82, w - p * 0.6, h * 0.68, w - p * 0.6, h * 0.48);
+    c.bezierCurveTo(w - p * 0.6, h * 0.48, w - p * 0.6, p, w * 0.72, p);
+    c.bezierCurveTo(w * 0.58, p, cx, h * 0.25, cx, h * 0.32);
+    c.stroke();
+  } else { c.ellipse(cx, cy, (w - p * 1.2) / 2, (h - p * 2.2) / 2, 0, 0, Math.PI * 2); c.stroke(); }
+  if (angka !== null) {
+    c.fillStyle = '#2f3640';
+    c.font = 'bold ' + (w < 60 ? Math.floor(h * 0.42) : Math.floor(w * 0.28)) + 'px Arial';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    const py = id === 'segitiga' ? cy + h * 0.08 : id === 'segitiga_terbalik' ? cy - h * 0.08 : cy;
+    c.fillText(angka, cx, py);
+  }
+}
+function mulaiHafal() {
+  clearInterval(timer);
+  const nums = acak(Array.from({length: 20}, (_, i) => i + 1));
+  dataSesi = bentuk.map((b, i) => ({id: b[0], nama: b[1], warna: b[2], angka: nums[i]}));
+  $('layar-awal').classList.add('sembunyi');
+  $('layar-hasil').classList.add('sembunyi');
+  $('bar-status').classList.remove('sembunyi');
+  $('layar-hafal').classList.remove('sembunyi');
+  $('label-fase').textContent = 'Fase Menghafal';
+  const g = $('grid-hafal');
+  g.innerHTML = '';
+  dataSesi.forEach(it => {
+    const k = document.createElement('div');
+    k.className = 'kartu-hafal';
+    const cv = document.createElement('canvas');
+    cv.width = 75; cv.height = 75;
+    gambar(cv, it.id, it.warna, it.angka);
+    const sp = document.createElement('span');
+    sp.textContent = it.nama;
+    k.append(cv, sp);
+    g.appendChild(k);
+  });
+  sisa = 15;
+  $('tampilan-waktu').textContent = fmt(sisa);
+  timer = setInterval(() => {
+    sisa--;
+    $('tampilan-waktu').textContent = fmt(sisa);
+    if (sisa <= 0) mulaiJawab();
+  }, 1000);
+}
+function mulaiJawab() {
+  clearInterval(timer);
+  $('layar-hafal').classList.add('sembunyi');
+  $('layar-jawab').classList.remove('sembunyi');
+  $('label-fase').textContent = 'Fase Menjawab';
+  const pk = $('panel-kiri'), bp = $('btn-toggle-kiri');
+  pk.innerHTML = '';
+  pk.classList.add('sembunyi');
+  bp.classList.add('tertutup');
+  bp.textContent = '▶';
+  acak(dataSesi).forEach(it => {
+    const d = document.createElement('div');
+    d.className = 'item-kiri';
+    const cv = document.createElement('canvas');
+    cv.width = 50; cv.height = 32;
+    gambar(cv, it.id, it.warna, it.angka);
+    d.appendChild(cv);
+    pk.appendChild(d);
+  });
+  dijawab = 0; salah = []; soal = null;
+  soalBaru();
+  sisa = 3600;
+  $('tampilan-waktu').textContent = fmt(sisa);
+  timer = setInterval(() => {
+    sisa--;
+    $('tampilan-waktu').textContent = fmt(sisa);
+    if (sisa <= 0) selesai();
+  }, 1000);
+}
+function soalBaru() {
+  let k = dataSesi[Math.floor(Math.random() * dataSesi.length)];
+  while (soal && dataSesi.length > 1 && k.id === soal.id) k = dataSesi[Math.floor(Math.random() * dataSesi.length)];
+  soal = k;
+  $('nomor-soal').textContent = dijawab + 1;
+  gambar($('kanvas-soal'), soal.id, soal.warna, null);
+  const inp = $('input-jawaban');
+  inp.value = '';
+  inp.focus();
+}
+function lanjut() {
+  const v = $('input-jawaban').value.trim();
+  if (v === '') return;
+  const t = parseInt(v, 10);
+  dijawab++;
+  if (t !== soal.angka) salah.push({no: dijawab, nama: soal.nama, jawab: t, kunci: soal.angka});
+  soalBaru();
+}
+function selesai() {
+  clearInterval(timer);
+  $('layar-jawab').classList.add('sembunyi');
+  $('bar-status').classList.add('sembunyi');
+  $('layar-hasil').classList.remove('sembunyi');
+  const benar = dijawab - salah.length;
+  $('ringkasan-skor').innerHTML = 'Total Dijawab: <strong>' + dijawab + '</strong> | Benar: <strong style="color:#2ecc71">' + benar + '</strong> | Salah: <strong style="color:#e84118">' + salah.length + '</strong>';
+  const ws = $('wadah-salah');
+  if (!dijawab) ws.innerHTML = '<p style="color:#dcdde1">Belum ada soal yang dijawab.</p>';
+  else if (!salah.length) ws.innerHTML = '<p style="color:#2ecc71;font-weight:700">Sempurna! Semua soal dijawab dengan benar.</p>';
+  else ws.innerHTML = '<p style="font-size:13px;color:#dcdde1;margin-bottom:6px">Daftar bangun datar yang salah dijawab:</p><ul class="daftar-salah">' + salah.map(e => '<li>Soal ke-' + e.no + ' (<strong>' + e.nama + '</strong>) — Jawaban Anda: <span style="color:#ff7675">' + e.jawab + '</span> (Seharusnya: <strong style="color:#55efc4">' + e.kunci + '</strong>)</li>').join('') + '</ul>';
+}
+$('btn-mulai').addEventListener('click', mulaiHafal);
+$('btn-toggle-kiri').addEventListener('click', () => {
+  const tutup = $('panel-kiri').classList.toggle('sembunyi');
+  $('btn-toggle-kiri').classList.toggle('tertutup', tutup);
+  $('btn-toggle-kiri').textContent = tutup ? '▶' : '◀';
+});
+$('btn-lanjut').addEventListener('click', lanjut);
+$('btn-selesai').addEventListener('click', selesai);
+$('btn-ulang').addEventListener('click', () => {
+  clearInterval(timer);
+  $('layar-hasil').classList.add('sembunyi');
+  $('layar-awal').classList.remove('sembunyi');
+});
+$('input-jawaban').addEventListener('keydown', e => { if (e.key === 'Enter') lanjut(); });
 </script>
-
 </body>
 </html>
