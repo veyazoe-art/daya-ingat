@@ -68,7 +68,7 @@
         .btn-hijau {
             background-color: #27ae60;
             font-size: 16px;
-            padding: 12px 20px;
+            padding: 14px 12px;
         }
         .btn-hijau:hover, .btn-hijau:active {
             background-color: #2ecc71;
@@ -90,10 +90,7 @@
         }
         #btn-lanjut {
             flex: 2;
-            padding: 14px 12px;
         }
-
-        /* Fase Menghafal: Grid Berjajar */
         .grid-hafal {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -124,8 +121,6 @@
             color: #dcdde1;
             margin-top: 8px;
         }
-
-        /* Fase Menjawab: Split Kiri Vertikal & Kanan Soal */
         .area-jawab {
             display: flex;
             gap: 10px;
@@ -214,8 +209,6 @@
             outline: none;
             color: #2f3640;
         }
-
-        /* Layar Hasil */
         .hasil-box {
             text-align: left;
             background-color: #1e272e;
@@ -244,13 +237,12 @@
 
 <div class="container">
     <h2>Tes Daya Ingat Bangun Datar</h2>
-    
+
     <div id="bar-status" class="top-bar sembunyi">
         <span id="label-fase">Fase Menghafal</span>
         <span>Sisa Waktu: <span id="tampilan-waktu">00:15</span></span>
     </div>
 
-    <!-- 1. LAYAR AWAL -->
     <div id="layar-awal">
         <p style="font-size: 14px; color: #dcdde1; margin-bottom: 18px; line-height: 1.5;">
             Aturan Tes:<br>
@@ -260,22 +252,18 @@
         <button type="button" id="btn-mulai" class="btn-utama">Mulai Permainan</button>
     </div>
 
-    <!-- 2. LAYAR MENGHAFAL (BERJAJAR - 15 DETIK MUTLAK) -->
     <div id="layar-hafal" class="sembunyi">
         <div id="grid-hafal" class="grid-hafal"></div>
         <div class="info-hafal">Hafalkan posisi dan angkanya dalam 15 detik. Tes dimulai otomatis saat waktu habis.</div>
     </div>
 
-    <!-- 3. LAYAR MENJAWAB (SUSUNAN KIRI BUKA-TUTUP & SOAL BESAR) -->
     <div id="layar-jawab" class="sembunyi">
         <div class="area-jawab">
-            <!-- Susunan vertikal acak kecil di kiri dengan tombol panah -->
             <div class="pembungkus-kiri">
                 <div id="panel-kiri" class="panel-kiri sembunyi"></div>
                 <button type="button" id="btn-toggle-kiri" class="btn-panah tertutup" title="Buka/Tutup Contekan">▶</button>
             </div>
 
-            <!-- Area soal utama di kanan -->
             <div class="panel-kanan">
                 <div style="font-size: 13px; color: #bdc3c7; margin-bottom: 10px;">
                     Soal ke-<span id="nomor-soal">1</span>
@@ -284,14 +272,15 @@
                     <canvas id="kanvas-soal" width="100" height="100"></canvas>
                     <span class="tanda-sama">=</span>
                     <input type="number" inputmode="numeric" pattern="[0-9]*" id="input-jawaban" placeholder="?">
+                </div>
                 <div class="baris-tombol">
                     <button type="button" id="btn-selesai" class="btn-merah">Selesai</button>
                     <button type="button" id="btn-lanjut" class="btn-hijau">Lanjutkan</button>
                 </div>
+            </div>
         </div>
     </div>
 
-    <!-- 4. LAYAR HASIL AKHIR -->
     <div id="layar-hasil" class="sembunyi">
         <div class="hasil-box">
             <h3 style="margin: 0 0 8px 0; color: #fbc531;">Hasil Evaluasi</h3>
@@ -324,6 +313,8 @@
     let sisaWaktu = 0;
 
     function formatWaktu(detik) {
+        const menit = Math.floor(detik / 60);
+        const sisaDetik = detik % 60;
         const menit = Math.floor(detik / 60);
         const sisaDetik = detik % 60;
         const strMenit = menit < 10 ? "0" + menit : menit;
